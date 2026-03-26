@@ -3,6 +3,7 @@ using DependencyAutomation.Application.Abstractions;
 using DependencyAutomation.Application.Models;
 using DependencyAutomation.Domain.Entities;
 using DependencyAutomation.Domain.ValueObjects;
+using Microsoft.Extensions.Logging;
 
 namespace DependencyAutomation.Application.Services;
 

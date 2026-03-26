@@ -3,6 +3,7 @@ using DependencyAutomation.Application.Services;
 using DependencyAutomation.Domain.Entities;
 using DependencyAutomation.Domain.ValueObjects;
 using Microsoft.Extensions.Logging.Abstractions;
+using Xunit;
 
 namespace DependencyAutomation.Application.Tests;
 

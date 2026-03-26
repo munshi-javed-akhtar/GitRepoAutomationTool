@@ -1,25 +1,40 @@
 using DependencyAutomation.Application.Abstractions;
 using DependencyAutomation.Domain.Entities;
 using LibGit2Sharp;
+using LibGit2Sharp.Handlers;
 
 namespace DependencyAutomation.Infrastructure.Services;
 
-public sealed class LibGit2SharpClient(string workspaceRoot, string? username, string? token) : IGitClient
+public sealed class LibGit2SharpClient : IGitClient
 {
-    private readonly CredentialsHandler _credentials = (_, _, _) =>
-        new UsernamePasswordCredentials { Username = username ?? "oauth2", Password = token ?? string.Empty };
+    private readonly string _workspaceRoot;
+    private readonly string? _username;
+    private readonly string? _token;
+    private readonly CredentialsHandler _credentials;
+
+    public LibGit2SharpClient(string workspaceRoot, string? username, string? token)
+    {
+        _workspaceRoot = workspaceRoot;
+        _username = username;
+        _token = token;
+        _credentials = (_, _, _) =>
+            new UsernamePasswordCredentials { Username = _username ?? "oauth2", Password = _token ?? string.Empty };
+    }
 
     public Task<string> SyncAsync(RepositoryConfig repo, CancellationToken cancellationToken)
     {
-        var localPath = repo.LocalPath ?? Path.Combine(workspaceRoot, repo.ProjectName);
+        var localPath = repo.LocalPath ?? Path.Combine(_workspaceRoot, repo.ProjectName);
         if (!Repository.IsValid(localPath))
         {
-            Repository.Clone(repo.RepositoryUrl, localPath, new CloneOptions { CredentialsProvider = _credentials });
+            var cloneOptions = new CloneOptions();
+            cloneOptions.FetchOptions.CredentialsProvider = _credentials;
+
+            Repository.Clone(repo.RepositoryUrl, localPath, cloneOptions);
             return Task.FromResult(localPath);
         }
 
         using var repository = new Repository(localPath);
-        Commands.Fetch(repository, "origin", [], new FetchOptions { CredentialsProvider = _credentials }, null);
+        Commands.Fetch(repository, "origin", new string[0], new FetchOptions { CredentialsProvider = _credentials }, null);
         var remoteBranch = repository.Branches[$"origin/{repo.DefaultBranch}"];
         Commands.Checkout(repository, repo.DefaultBranch);
         repository.Reset(ResetMode.Hard, remoteBranch.Tip);
