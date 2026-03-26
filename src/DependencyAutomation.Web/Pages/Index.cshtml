@@ -1,0 +1,60 @@
+@page
+@model DependencyAutomation.Web.Pages.IndexModel
+
+<section class="card">
+    <h2>Settings</h2>
+    <form method="post" asp-page-handler="Run">
+        <label>DLL Version</label>
+        <input type="text" name="Version" value="@Model.Version" placeholder="3.0.227" required />
+        <label>Base Branch Name</label>
+        <input type="text" name="BaseBranchName" value="@Model.BaseBranchName" placeholder="SCN-11258" required />
+        <button type="submit">Update Version</button>
+    </form>
+    <form method="post" asp-page-handler="Sync" style="margin-top:.7rem;">
+        <button type="submit">Sync Latest</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Add Repository</h2>
+    <form method="post" asp-page-handler="AddRepository">
+        <input type="text" name="ProjectName" placeholder="connector.adonis" required />
+        <input type="text" name="RepositoryUrl" placeholder="https://github.com/org/repo.git" required style="width:360px" />
+        <input type="text" name="LocalPath" placeholder="Optional local path" style="width:260px" />
+        <button type="submit">Add</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Repository Status</h2>
+    <table class="grid">
+        <thead>
+            <tr>
+                <th>Project</th><th>Sync</th><th>Update</th><th>Build/Test</th><th>PR</th><th>Error</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var row in Model.Rows)
+        {
+            <tr>
+                <td>@row.ProjectName</td>
+                <td class="@(row.Synced ? "ok" : "fail")">@(row.Synced ? "✅" : "❌")</td>
+                <td class="@(row.Updated ? "ok" : "fail")">@(row.Updated ? "✅" : "❌")</td>
+                <td class="@((row.BuildSucceeded && row.TestSucceeded) ? "ok" : "fail")">@((row.BuildSucceeded && row.TestSucceeded) ? "✅" : "❌")</td>
+                <td>
+                    @if (!string.IsNullOrWhiteSpace(row.PullRequestUrl))
+                    {
+                        <a href="@row.PullRequestUrl" target="_blank">Open PR</a>
+                    }
+                </td>
+                <td>@row.Error</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>
+
+<section class="card">
+    <h2>Logs</h2>
+    <div class="logs">@Model.Logs</div>
+</section>

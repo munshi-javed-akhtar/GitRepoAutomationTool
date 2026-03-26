@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>DependencyAutomation.Web</AssemblyName>
+    <RootNamespace>DependencyAutomation.Web</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DependencyAutomation.Application\DependencyAutomation.Application.csproj" />
+    <ProjectReference Include="..\DependencyAutomation.Infrastructure\DependencyAutomation.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

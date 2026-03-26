@@ -1,0 +1,42 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35013.160
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DependencyAutomation.Web", "src\DependencyAutomation.Web\DependencyAutomation.Web.csproj", "{F5E53F9A-1743-4CD9-8E4B-CA353F286A13}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DependencyAutomation.Application", "src\DependencyAutomation.Application\DependencyAutomation.Application.csproj", "{154B9B1F-98B6-4951-BD9E-DA56CDA64CF3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DependencyAutomation.Domain", "src\DependencyAutomation.Domain\DependencyAutomation.Domain.csproj", "{C06B5F27-90BA-407D-850B-8DFF16F0C287}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DependencyAutomation.Infrastructure", "src\DependencyAutomation.Infrastructure\DependencyAutomation.Infrastructure.csproj", "{5FD3720F-403E-47AE-AF6B-37BEE89F3F7C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DependencyAutomation.Application.Tests", "tests\DependencyAutomation.Application.Tests\DependencyAutomation.Application.Tests.csproj", "{4AC879ED-F644-419E-B8D9-CFB614A7B029}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F5E53F9A-1743-4CD9-8E4B-CA353F286A13}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5E53F9A-1743-4CD9-8E4B-CA353F286A13}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5E53F9A-1743-4CD9-8E4B-CA353F286A13}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5E53F9A-1743-4CD9-8E4B-CA353F286A13}.Release|Any CPU.Build.0 = Release|Any CPU
+		{154B9B1F-98B6-4951-BD9E-DA56CDA64CF3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{154B9B1F-98B6-4951-BD9E-DA56CDA64CF3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{154B9B1F-98B6-4951-BD9E-DA56CDA64CF3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{154B9B1F-98B6-4951-BD9E-DA56CDA64CF3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C06B5F27-90BA-407D-850B-8DFF16F0C287}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C06B5F27-90BA-407D-850B-8DFF16F0C287}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C06B5F27-90BA-407D-850B-8DFF16F0C287}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C06B5F27-90BA-407D-850B-8DFF16F0C287}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5FD3720F-403E-47AE-AF6B-37BEE89F3F7C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5FD3720F-403E-47AE-AF6B-37BEE89F3F7C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5FD3720F-403E-47AE-AF6B-37BEE89F3F7C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5FD3720F-403E-47AE-AF6B-37BEE89F3F7C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4AC879ED-F644-419E-B8D9-CFB614A7B029}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4AC879ED-F644-419E-B8D9-CFB614A7B029}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4AC879ED-F644-419E-B8D9-CFB614A7B029}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4AC879ED-F644-419E-B8D9-CFB614A7B029}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
