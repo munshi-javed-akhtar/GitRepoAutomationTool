@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>DependencyAutomation.Infrastructure</AssemblyName>
+    <RootNamespace>DependencyAutomation.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="LibGit2Sharp" Version="0.31.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DependencyAutomation.Application\DependencyAutomation.Application.csproj" />
+  </ItemGroup>
+</Project>
